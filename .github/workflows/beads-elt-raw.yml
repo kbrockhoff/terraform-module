@@ -2,6 +2,9 @@
 # shared beads-elt workflow. A Dolt push can't trigger on: push, so this polls;
 # runs where refs/dolt/data hasn't changed exit after one git ls-remote.
 # Repos cloned from this template should vary the minutes (first) value.
+# Requires the DOLT_ELT_AWS_ROLE_ARN Actions secret (Settings → Secrets and
+# variables → Actions → Repository secrets): the ARN of the IAM role, trusted
+# for GitHub OIDC from this repo, that can write to the lakehouse raw table bucket.
 name: Beads ELT raw load
 
 on:

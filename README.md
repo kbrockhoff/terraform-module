@@ -33,6 +33,13 @@
 >    - Modify `locals.tf` → `ModuleName` to match your module using Terraform registry naming conventions
 >    - Update repository URLs and documentation
 >    - Customize examples and tests for your specific resources
+>
+> 6. **Configure the beads ELT workflow** (`.github/workflows/beads-elt-raw.yml`):
+>    - Under **Settings → Secrets and variables → Actions → Repository secrets**
+>      - Add `DOLT_ELT_AWS_ROLE_ARN` secret with the ARN of the IAM role that loads beads data into the lakehouse raw zone
+>      - Ensure the role trusts GitHub OIDC for this repository and can write to the `bc-lakehouse-prod-raw` table bucket
+>    - Change the minutes (first) value of the `schedule` cron expression so cloned repos don't all poll at the same time
+>    - Run the workflow once manually (**Actions → Beads ELT raw load → Run workflow**) to verify the setup
 
 This is a standardized multi-cloud Terraform module template that follows Brockhoff Cloud standards and integrates with the
 `terraform-external-context` module for consistent naming and tagging across AWS, Azure, and GCP.
